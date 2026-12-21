@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, mock } from "bun:test";
 import { runAsyncInit, runAsyncShutdown, runShutdown, runShutdownDrain } from "./runner";
 
 describe("runAsyncInit", () => {
@@ -16,7 +16,7 @@ describe("runAsyncInit", () => {
   });
 
   it("is fail-fast: a throwing hook propagates and stops the rest", async () => {
-    const after = vi.fn();
+    const after = mock();
     const boom = new Error("init failed");
     await expect(
       runAsyncInit([
@@ -49,8 +49,8 @@ describe("runShutdownDrain", () => {
   });
 
   it("isolates a failing hook and reports it; others still run", async () => {
-    const onError = vi.fn();
-    const ok = vi.fn();
+    const onError = mock();
+    const ok = mock();
     const boom = new Error("drain failed");
     await runShutdownDrain(
       [
@@ -61,7 +61,7 @@ describe("runShutdownDrain", () => {
       ],
       onError,
     );
-    expect(ok).toHaveBeenCalledOnce();
+    expect(ok).toHaveBeenCalledTimes(1);
     expect(onError).toHaveBeenCalledWith(boom);
   });
 });
@@ -69,7 +69,7 @@ describe("runShutdownDrain", () => {
 describe("runAsyncShutdown", () => {
   it("runs hooks sequentially in order, isolating failures", async () => {
     const order: number[] = [];
-    const onError = vi.fn();
+    const onError = mock();
     await runAsyncShutdown(
       [
         async () => {
@@ -85,7 +85,7 @@ describe("runAsyncShutdown", () => {
       onError,
     );
     expect(order).toEqual([1, 3]);
-    expect(onError).toHaveBeenCalledOnce();
+    expect(onError).toHaveBeenCalledTimes(1);
   });
 });
 

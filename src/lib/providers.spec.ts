@@ -1,5 +1,5 @@
 import { NodeContainer, NodeToken, nodeInject } from "@illuma/core";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import {
   provideAsyncInit,
   provideAsyncShutdown,

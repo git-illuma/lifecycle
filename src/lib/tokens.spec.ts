@@ -1,5 +1,5 @@
 import { MultiNodeToken } from "@illuma/core";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { ASYNC_INIT_NODE, ASYNC_SHUTDOWN_NODE, SHUTDOWN_DRAIN_NODE } from "./tokens";
 
 describe("lifecycle tokens", () => {
